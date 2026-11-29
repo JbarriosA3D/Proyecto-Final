@@ -1,16 +1,26 @@
 using NUnit.Framework.Constraints;
 using TMPro;
 using Unity.Mathematics;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TextCore.Text;
 
 //                                        ******IMPORTANTE****** 
 //*******PONER DEBAJO DE ESTO FECHA Y HORA DE LA ÚLTIMA EDICIÓN, PARA EVITAR CONFUSIONES. GRACIAS :D*****
-//                                       ******<27/11 - 3:47>******
+//                                       ******<30/11 - 0:44>******
 //P.D: Si no lo poneis, ¡HAY TABLA!
 public class CharacterSelection : MonoBehaviour
 {
+    public Transform board;
+    //Vector3 boardTarget;
+    Vector3 boardOrigin;
+
+    float boardCurrentAngle;
+    float boardTargetAngle;
+
+    //public float boardSpeedRot = 1.0f;
+
     //Rotación de los personajes
     Vector3 targetRot;
     Vector3 currentAngle;
@@ -39,9 +49,14 @@ public class CharacterSelection : MonoBehaviour
     public Transform spawnPoint;
     GameObject clon;
     GameObject prefab;
+
     bool blockRotation = false;
     private void Start()
     {
+
+        boardOrigin = board.localRotation.eulerAngles;
+        boardCurrentAngle = boardOrigin.y;
+
         //SI LLEGAMOS A AÑADIR MAS PERSONAJES,TENDREMOS QUE CAMBIAR ESTO POR UN BUCLE PORQUE ME DA 
         //MUUUUUUUUUUUUUUUUUCHA PEREZA HACERLO AHORA. QUE SE JODA QUIEN SEA QUE LO ESTE EDITANDO EN EL FUTURO ;)
 
@@ -56,6 +71,8 @@ public class CharacterSelection : MonoBehaviour
         //Solo para comprobar que se esta cambiando bien el currentCharacter
         Debug.Log(currentCharacter);
 
+        //Ponemos la cámara a 0,0,0
+        camera.eulerAngles = new Vector3 (0, 0, 0);
         //Guardar la posicion original de la cámara
         cameraOriginRot = camera.eulerAngles;
         //cameraTargetRot = new Vector3(0, 180, 0);
@@ -121,6 +138,9 @@ public class CharacterSelection : MonoBehaviour
         //Activar info
         infoPanel.SetActive(true);
         cameraTargetRot = new Vector3(0, 180, 0);
+        //boardTarget = new Vector3(0,360,0);
+
+        boardTargetAngle += 435f;
     }
 
     //Creamos la funcion para confirmar la selección de personaje
@@ -136,6 +156,9 @@ public class CharacterSelection : MonoBehaviour
         backIndicator = true;
         rotateIndicator = false;
         cameraTargetRot = cameraOriginRot;
+        //boardTarget = boardOrigin;
+
+        boardTargetAngle = boardOrigin.y;
 
         infoPanel.SetActive(false);
         selectorCanvas.SetActive(true);
@@ -160,13 +183,27 @@ public class CharacterSelection : MonoBehaviour
         transform.eulerAngles = currentAngle;
     }
 
+
+    //void BoardRotation()
+    //{
+    //    if (rotateIndicator)
+    //    {
+    //        board.eulerAngles = Vector3.Lerp(board.eulerAngles, boardTarget, Time.deltaTime);
+    //    }
+    //}
     //Funcion que se encarga de la rotación de la cámara
     void CameraRotation()
     {
         if (rotateIndicator || backIndicator)
         {
             camera.eulerAngles = Vector3.Lerp(camera.eulerAngles, cameraTargetRot, Time.deltaTime * cameraRotSpeed);
+            //board.localRotation = Quaternion.Lerp(board.localRotation, Quaternion.Euler(boardTarget), Time.deltaTime);
+
+            boardCurrentAngle = Mathf.Lerp(boardCurrentAngle, boardTargetAngle, Time.deltaTime * 1.0f);
+            board.localRotation = Quaternion.Euler(0, boardCurrentAngle, 0);
+
         }
+
         if (Quaternion.Angle(camera.rotation, Quaternion.Euler(cameraTargetRot)) < 0.1f)
         {
             rotateIndicator = false;
@@ -190,6 +227,7 @@ public class CharacterSelection : MonoBehaviour
                 charactersScale[i].localScale = Vector3.Lerp(charactersScale[i].localScale, new Vector3(1, 1, 1) * normalScale, scaleSpeed * Time.deltaTime);
             }
         }
+
     }
 
 
@@ -203,6 +241,8 @@ public class CharacterSelection : MonoBehaviour
 
         //Rotar la cámara
         CameraRotation();
+        //BoardRotation();
+        
 
     }
 }
