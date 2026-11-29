@@ -38,8 +38,8 @@ public class CharacterSelection : MonoBehaviour
     public float cameraRotSpeed = 1.0f;
     public Transform spawnPoint;
     GameObject clon;
-
     GameObject prefab;
+    bool blockRotation = false;
     private void Start()
     {
         //SI LLEGAMOS A AÑADIR MAS PERSONAJES,TENDREMOS QUE CAMBIAR ESTO POR UN BUCLE PORQUE ME DA 
@@ -66,39 +66,47 @@ public class CharacterSelection : MonoBehaviour
         clon.transform.localScale = new Vector3(0.6f, 0.6f, 0.6f);
     }
 
+
+
     public void ChangeModel()
     {
         prefab = charactersScale[currentCharacter].gameObject;
         clon = Instantiate(prefab, spawnPoint.position, Quaternion.identity);
     }
 
+
     //Creamos las dos funciones de los botones para cambiar de personaje, Right & Left
     public void Right()
     {
+    
         pressRight = true;
         currentCharacter++;
-        if (currentCharacter > 3)
+        if (currentCharacter >= charactersScale.Length)
         {
             currentCharacter = 0;
         }
         Debug.Log(currentCharacter);
         Destroy(clon);
         ChangeModel();
+
     }
     public void Left()
     {
         pressLeft = true;
         currentCharacter--;
-        if (currentCharacter <= -1)
+        if (currentCharacter < 0)
         {
-            currentCharacter = 3;
+            currentCharacter = charactersScale.Length - 1;
         }
         Debug.Log(currentCharacter);
         Destroy(clon);
         ChangeModel();
     }
 
-    //Creamos la funcion para confirmar la selección de personaje
+
+
+
+    //Creamos la funcion elegir personaje
     public void Selection()
     {
         //comprobar
@@ -113,15 +121,16 @@ public class CharacterSelection : MonoBehaviour
         //Activar info
         infoPanel.SetActive(true);
         cameraTargetRot = new Vector3(0, 180, 0);
-
-
     }
+
+    //Creamos la funcion para confirmar la selección de personaje
     public void ConfirmSelection()
     {
         PlayerPrefs.SetInt("selectedCharacter", currentCharacter);
         SceneManager.LoadScene("GAME");
     }
 
+    //Botón para volver atras
     public void ComeBack()
     {
         backIndicator = true;
@@ -132,50 +141,28 @@ public class CharacterSelection : MonoBehaviour
         selectorCanvas.SetActive(true);
     }
 
-    //Para hacer el movimiento con las flechas en lugar de click remplazamos dentro del if lo que hay dentro y ponemos esto:
-    //Input.GetKeyDown(KeyCode.LeftArrow) && currentCharacter>1
-    //Input.GetKeyDown(KeyCode.RightArrow) && currentCharacter<totalCharacters
-    private void Update()
+    //Funcion que se encarga de la rotación del personaje
+    void Rotation()
     {
-        //Rotar los personajes
         if (pressRight)
         {
-            //pressRight = false;
+            pressRight = false;
             currentAngle = transform.eulerAngles;
             targetRot = targetRot + new Vector3(0, 90, 0);
         }
         if (pressLeft)
         {
-            //pressLeft = false;
+            pressLeft = false;
             currentAngle = transform.eulerAngles;
-            targetRot = targetRot - new Vector3(0, 90, 0);  
+            targetRot = targetRot - new Vector3(0, 90, 0);
         }
-        
         currentAngle = new Vector3(0, Mathf.LerpAngle(currentAngle.y, targetRot.y, Time.deltaTime * rotSpeed), 0);
         transform.eulerAngles = currentAngle;
-        if (Quaternion.Angle(transform.rotation, Quaternion.Euler(targetRot)) > 0.1f)
-        {
-            pressRight = false;
-            pressLeft = false;
-        }
+    }
 
-
-
-        //Creamos un bucle para escalar o deescdalar los personajes. Esto comprobará personaje por personaje y verá si coincide con el current character
-        //Si coincide, lo agrandará, si no, lo dejará en pequeño
-        for (int i = 0; i < charactersScale.Length; i++)
-        {
-            if (i == currentCharacter) 
-            {
-                charactersScale[i].localScale = Vector3.Lerp(charactersScale[i].localScale, new Vector3(1, 1, 1) * selectedScale, scaleSpeed * Time.deltaTime);
-            }
-            else
-            {
-                charactersScale[i].localScale = Vector3.Lerp(charactersScale[i].localScale, new Vector3(1,1,1) * normalScale, scaleSpeed * Time.deltaTime);
-            }
-        }
-
-        //Rota cámara
+    //Funcion que se encarga de la rotación de la cámara
+    void CameraRotation()
+    {
         if (rotateIndicator || backIndicator)
         {
             camera.eulerAngles = Vector3.Lerp(camera.eulerAngles, cameraTargetRot, Time.deltaTime * cameraRotSpeed);
@@ -185,5 +172,37 @@ public class CharacterSelection : MonoBehaviour
             rotateIndicator = false;
             backIndicator = false;
         }
+    }
+
+    //Función que se encarga de escalar a los personajes
+    void Scale()
+    {
+        //Creamos un bucle para escalar o deescdalar los personajes. Esto comprobará personaje por personaje y verá si coincide con el current character
+        //Si coincide, lo agrandará, si no, lo dejará en pequeño
+        for (int i = 0; i < charactersScale.Length; i++)
+        {
+            if (i == currentCharacter)
+            {
+                charactersScale[i].localScale = Vector3.Lerp(charactersScale[i].localScale, new Vector3(1, 1, 1) * selectedScale, scaleSpeed * Time.deltaTime);
+            }
+            else
+            {
+                charactersScale[i].localScale = Vector3.Lerp(charactersScale[i].localScale, new Vector3(1, 1, 1) * normalScale, scaleSpeed * Time.deltaTime);
+            }
+        }
+    }
+
+
+    private void Update()
+    {
+        //Rotar los personajes
+        Rotation();
+
+        //Escalar los personajes
+        Scale();
+
+        //Rotar la cámara
+        CameraRotation();
+
     }
 }

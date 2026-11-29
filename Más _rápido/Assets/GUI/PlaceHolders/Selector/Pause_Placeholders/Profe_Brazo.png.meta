@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 41ce57f169a58e64ca357af2c2403b49
+guid: 2e1b295fef45a244b8820a144dd885cc
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1597188336547182666
-    second: Personaje_0
+      213: 6144632950086508504
+    second: Profe_Brazo_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,23 +102,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Personaje_0
+      name: Profe_Brazo_0
       rect:
         serializedVersion: 2
-        x: 107
-        y: 183
-        width: 345
-        height: 887
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 694
+        y: 84
+        width: 655
+        height: 606
+      alignment: 9
+      pivot: {x: 0.9321312, y: 0.087458745}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6b745b09ba5a5d9e0800000000000000
-      internalID: -1597188336547182666
+      spriteID: 8df1119cc1f164550800000000000000
+      internalID: 6144632950086508504
       vertices: []
       indices: 
       edges: []
@@ -127,7 +127,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 6b14c814dfd77cf48a53763edb1f1469
+    spriteID: aded4533c7f3e4046ad3d517a3417958
     internalID: 0
     vertices: []
     indices: 
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Personaje_0: -1597188336547182666
+      Profe_Brazo_0: 6144632950086508504
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
