@@ -168,6 +168,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   board: {fileID: 191797299}
+  adjustRotations: 360
+  boardSpeedRot: 2
   rotSpeed: 5
   charactersScale:
   - {fileID: 1773628096}
@@ -221,7 +223,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f29c4fd21074b9340b28b69268009850, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f29c4fd21074b9340b28b69268009850, type: 3}
       propertyPath: m_LocalRotation.x
@@ -229,7 +231,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f29c4fd21074b9340b28b69268009850, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f29c4fd21074b9340b28b69268009850, type: 3}
       propertyPath: m_LocalRotation.z
@@ -241,7 +243,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f29c4fd21074b9340b28b69268009850, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 180
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f29c4fd21074b9340b28b69268009850, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
