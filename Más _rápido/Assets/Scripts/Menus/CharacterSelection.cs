@@ -8,7 +8,7 @@ using UnityEngine.TextCore.Text;
 
 //                                        ******IMPORTANTE****** 
 //*******PONER DEBAJO DE ESTO FECHA Y HORA DE LA ÚLTIMA EDICIÓN, PARA EVITAR CONFUSIONES. GRACIAS :D*****
-//                                       ******<30/11 - 0:44>******
+//                                       ******<01/12 - 1:06>******
 //P.D: Si no lo poneis, ¡HAY TABLA!
 public class CharacterSelection : MonoBehaviour
 {
@@ -18,8 +18,9 @@ public class CharacterSelection : MonoBehaviour
 
     float boardCurrentAngle;
     float boardTargetAngle;
+    public float adjustRotations = 1.0f;
 
-    //public float boardSpeedRot = 1.0f;
+    public float boardSpeedRot = 1.0f;
 
     //Rotación de los personajes
     Vector3 targetRot;
@@ -54,6 +55,8 @@ public class CharacterSelection : MonoBehaviour
     private void Start()
     {
 
+
+        //board.localEulerAngles = new Vector3(0,180,0);
         boardOrigin = board.localRotation.eulerAngles;
         boardCurrentAngle = boardOrigin.y;
 
@@ -140,7 +143,7 @@ public class CharacterSelection : MonoBehaviour
         cameraTargetRot = new Vector3(0, 180, 0);
         //boardTarget = new Vector3(0,360,0);
 
-        boardTargetAngle += 435f;
+        boardTargetAngle += adjustRotations;
     }
 
     //Creamos la funcion para confirmar la selección de personaje
@@ -156,12 +159,13 @@ public class CharacterSelection : MonoBehaviour
         backIndicator = true;
         rotateIndicator = false;
         cameraTargetRot = cameraOriginRot;
-        //boardTarget = boardOrigin;
+        
 
         boardTargetAngle = boardOrigin.y;
 
         infoPanel.SetActive(false);
-        selectorCanvas.SetActive(true);
+        
+
     }
 
     //Funcion que se encarga de la rotación del personaje
@@ -184,28 +188,28 @@ public class CharacterSelection : MonoBehaviour
     }
 
 
-    //void BoardRotation()
-    //{
-    //    if (rotateIndicator)
-    //    {
-    //        board.eulerAngles = Vector3.Lerp(board.eulerAngles, boardTarget, Time.deltaTime);
-    //    }
-    //}
+    void BoardRotation()
+    {
+        boardCurrentAngle = Mathf.Lerp(boardCurrentAngle, boardTargetAngle,  Time.deltaTime * boardSpeedRot);
+        board.localEulerAngles = new Vector3(0, boardCurrentAngle, 0);
+    }
     //Funcion que se encarga de la rotación de la cámara
     void CameraRotation()
     {
         if (rotateIndicator || backIndicator)
         {
             camera.eulerAngles = Vector3.Lerp(camera.eulerAngles, cameraTargetRot, Time.deltaTime * cameraRotSpeed);
-            //board.localRotation = Quaternion.Lerp(board.localRotation, Quaternion.Euler(boardTarget), Time.deltaTime);
-
-            boardCurrentAngle = Mathf.Lerp(boardCurrentAngle, boardTargetAngle, Time.deltaTime * 1.0f);
-            board.localRotation = Quaternion.Euler(0, boardCurrentAngle, 0);
-
         }
+
+        if (Quaternion.Angle(camera.rotation, Quaternion.Euler(cameraTargetRot)) < 1f && backIndicator)
+        {
+            selectorCanvas.SetActive(true);
+        }
+
 
         if (Quaternion.Angle(camera.rotation, Quaternion.Euler(cameraTargetRot)) < 0.1f)
         {
+            //camera.eulerAngles = cameraTargetRot;
             rotateIndicator = false;
             backIndicator = false;
         }
@@ -241,7 +245,7 @@ public class CharacterSelection : MonoBehaviour
 
         //Rotar la cámara
         CameraRotation();
-        //BoardRotation();
+        BoardRotation();
         
 
     }
