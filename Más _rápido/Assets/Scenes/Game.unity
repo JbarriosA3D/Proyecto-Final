@@ -589,6 +589,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 386531608}
   m_CullTransparentMesh: 1
+--- !u!1 &421815004
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 421815005}
+  m_Layer: 0
+  m_Name: SpawnPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &421815005
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 421815004}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 442656957}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!1 &442656955
 GameObject:
   m_ObjectHideFlags: 0
@@ -618,6 +649,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c44704db31e5fe94785cbf6e5952670e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  charactersList:
+  - {fileID: 2409020016900656875, guid: d6cef0d8e98b0c348926d34ba06d93e5, type: 3}
+  - {fileID: 7169677956432489883, guid: 327537960aa7459459bf14057495cd8e, type: 3}
+  - {fileID: 1094138957199871004, guid: 48a2023c0fae9fa448c71ef245701121, type: 3}
+  - {fileID: 717653480453624898, guid: 22ecae462a0901a438473f03202c9cd3, type: 3}
+  spawnPoint: {fileID: 421815005}
 --- !u!4 &442656957
 Transform:
   m_ObjectHideFlags: 0
@@ -630,7 +667,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 421815005}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &553894652
@@ -1016,7 +1054,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1019061968
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1026,7 +1064,7 @@ RectTransform:
   m_GameObject: {fileID: 1019061967}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.01, y: 1.01, z: 1.01}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 948116176}

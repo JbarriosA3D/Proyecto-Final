@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e11fc15bc90470499f49f3f96a4ed70, type: 3}
+  m_Name: CharacterDescriptions
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterDescriptions
+  descriptions:
+  - description: "Regina es la chica m\xE1s popular del instituto y l\xEDder de las *Wild Cheetahs*. Aunque aparenta ser rica y perfecta, su familia atraviesa problemas econ\xF3micos y ha tenido que cambiarla a un instituto p\xFAblico. Obsesionada con mantener su estatus y superar a Priya, oculta su verdadera situaci\xF3n inventando que su presencia all\xED forma parte de un experimento de neuroplasticidad de su madre. Su personalidad materialista y competitiva es fruto de la educaci\xF3n que ha recibido, aunque en el fondo no es tan fr\xEDa como aparenta."
+  - description: "Priya viu als Estats Units amb el seu pare, Kiran, i les seves dues germanes petites, despr\xE9s d'emigrar des de l'\xCDndia a la recerca de millors oportunitats. Als 12 anys va patir un accident de tr\xE0nsit en qu\xE8 va perdre la seva mare i la mobilitat de les cames, fet que la va portar a utilitzar una cadira de rodes. Tot i tenir poques esperances de recuperar-se, somia convertir-se en neurocirurgiana per trobar una soluci\xF3 a la seva condici\xF3. Per aconseguir-ho, \xE9s una estudiant molt exigent amb si mateixa, dedica moltes hores a estudiar i prioritza les seves notes i el seu futur acad\xE8mic per sobre de tot."
+  - description: "Gilbert \xE9s un noi d\u2019origen mexic\xE0, t\xEDmid i introvertit, que viu amb els seus pares, el seu germ\xE0 petit i la seva \xE0via. Despr\xE9s de la mort del seu avi, amb qui compartia la passi\xF3 pels videojocs, els c\xF2mics i l\u2019anime, s\u2019ha refugiat encara m\xE9s en els videojocs per evadir-se de la realitat. A l\u2019institut pateix burles pel seu f\xEDsic, origen i aficions, fet que afecta la seva autoestima, tot i que continua sent un noi amable. El seu rendiment acad\xE8mic ha empitjorat i passa les nits jugant en l\xEDnia, on pot fer amics i sentir-se acceptat. Encara que aparentment no li importa ser invisible a l\u2019institut, desitja tenir amics i sentir-se estimat. Tamb\xE9 est\xE0 enamorat secretament de Regina i \xE9s molt bon amic de Priya."
+  - description: "Jordan \xE9s el germ\xE0 gran d\u2019una fam\xEDlia afroamericana humil i nombrosa. T\xE9 un pare estricte que demostra l\u2019amor a trav\xE9s de la disciplina i l\u2019exig\xE8ncia, i una mare m\xE9s afectuosa que prioritza els estudis i el futur dels seus fills. Jordan somia ser el millor jugador de futbol americ\xE0 per aconseguir l\u2019aprovaci\xF3 del seu pare, que mai considera suficients els seus esfor\xE7os. Mentrestant, compagina els estudis, la feina en una pizzeria per ajudar la fam\xEDlia i els entrenaments diaris. Aquest ritme tan exigent provoca que estigui constantment cansat i que sovint s\u2019adormi entrenant."

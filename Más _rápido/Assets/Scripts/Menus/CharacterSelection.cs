@@ -51,6 +51,11 @@ public class CharacterSelection : MonoBehaviour
     GameObject clon;
     GameObject prefab;
 
+
+    //Cambiar la información de la pizarra
+    public CharacterDescriptions characterInfo;
+    public TextMeshProUGUI description;
+
     bool blockRotation = false;
     private void Start()
     {
@@ -86,7 +91,10 @@ public class CharacterSelection : MonoBehaviour
         clon.transform.localScale = new Vector3(0.6f, 0.6f, 0.6f);
     }
 
-
+    public void DescriptionsChanges()
+    {
+        description.text = characterInfo.descriptions[currentCharacter].description;
+    }
 
     public void ChangeModel()
     {
@@ -108,7 +116,7 @@ public class CharacterSelection : MonoBehaviour
         Debug.Log(currentCharacter);
         Destroy(clon);
         ChangeModel();
-
+        DescriptionsChanges();
     }
     public void Left()
     {
@@ -121,6 +129,7 @@ public class CharacterSelection : MonoBehaviour
         Debug.Log(currentCharacter);
         Destroy(clon);
         ChangeModel();
+        DescriptionsChanges();
     }
 
 
@@ -144,6 +153,7 @@ public class CharacterSelection : MonoBehaviour
         //boardTarget = new Vector3(0,360,0);
 
         boardTargetAngle += adjustRotations;
+        
     }
 
     //Creamos la funcion para confirmar la selección de personaje
