@@ -12,25 +12,27 @@ using UnityEngine.TextCore.Text;
 //P.D: Si no lo poneis, ¡HAY TABLA!
 public class CharacterSelection : MonoBehaviour
 {
-    public Transform board;
-    //Vector3 boardTarget;
-    Vector3 boardOrigin;
 
+    [Header("Board rotation")]
+    public Transform board;
+    Vector3 boardOrigin;
     float boardCurrentAngle;
     float boardTargetAngle;
     public float rotationsNumber = 1.0f;
     public float rotationDegrees = 1.0f;
-
     public float boardSpeedRot = 1.0f;
 
-    //Rotación de los personajes
+
+    [Header("Characters rotation")]
     Vector3 targetRot;
     Vector3 currentAngle;
     int currentCharacter;
     public float rotSpeed = 1.0f;
 
+
+    [Header("Characters scale")]
     //Escalar el personaje que esta delante
-    public Transform[] charactersScale;
+    public Transform[] charactersList;
     public float selectedScale = 1.5f;
     public float normalScale = 0.7f;
     public float scaleSpeed = 5f;
@@ -39,6 +41,7 @@ public class CharacterSelection : MonoBehaviour
     bool pressRight = false;
     bool pressLeft = false;
 
+    [Header("Camera changes")]
     //Cambio de interfaces
     bool backIndicator = false;
     bool rotateIndicator = false;
@@ -48,14 +51,16 @@ public class CharacterSelection : MonoBehaviour
     Vector3 cameraTargetRot;
     Vector3 cameraOriginRot;
     public float cameraRotSpeed = 1.0f;
+
+
+    [Header("Selected character")]
     public Transform spawnPoint;
     GameObject clon;
     GameObject prefab;
-
-
     //Cambiar la información de la pizarra
     public CharacterDescriptions characterInfo;
     public TextMeshProUGUI description;
+
 
     bool blockRotation = false;
     private void Start()
@@ -70,10 +75,10 @@ public class CharacterSelection : MonoBehaviour
         //MUUUUUUUUUUUUUUUUUCHA PEREZA HACERLO AHORA. QUE SE JODA QUIEN SEA QUE LO ESTE EDITANDO EN EL FUTURO ;)
 
         //Ponemos para que al empezar, solo el personaje 0, osea el primero, sea grande y el resto esten pequeños, es lo mismo de abajo pero sin bucle
-        charactersScale[0].localScale = new Vector3(1, 1, 1) * selectedScale;
-        charactersScale[1].localScale = new Vector3(1, 1, 1) * normalScale;
-        charactersScale[2].localScale = new Vector3(1, 1, 1) * normalScale;
-        charactersScale[3].localScale = new Vector3(1, 1, 1) * normalScale;
+        charactersList[0].localScale = new Vector3(1, 1, 1) * selectedScale;
+        charactersList[1].localScale = new Vector3(1, 1, 1) * normalScale;
+        charactersList[2].localScale = new Vector3(1, 1, 1) * normalScale;
+        charactersList[3].localScale = new Vector3(1, 1, 1) * normalScale;
 
         //Ponemos que currentCharacter equivalga a 0, osea, el primero perosnaje
         currentCharacter = 0;
@@ -87,7 +92,7 @@ public class CharacterSelection : MonoBehaviour
         //cameraTargetRot = new Vector3(0, 180, 0);
 
         //Crear el clon que se verá en la segunda pantalla
-        prefab = charactersScale[currentCharacter].gameObject;
+        prefab = charactersList[currentCharacter].gameObject;
         clon = Instantiate(prefab, spawnPoint.position, Quaternion.identity);
         clon.transform.localScale = new Vector3(0.6f, 0.6f, 0.6f);
     }
@@ -99,7 +104,7 @@ public class CharacterSelection : MonoBehaviour
 
     public void ChangeModel()
     {
-        prefab = charactersScale[currentCharacter].gameObject;
+        prefab = charactersList[currentCharacter].gameObject;
         clon = Instantiate(prefab, spawnPoint.position, Quaternion.identity);
     }
 
@@ -110,7 +115,7 @@ public class CharacterSelection : MonoBehaviour
     
         pressRight = true;
         currentCharacter++;
-        if (currentCharacter >= charactersScale.Length)
+        if (currentCharacter >= charactersList.Length)
         {
             currentCharacter = 0;
         }
@@ -125,7 +130,7 @@ public class CharacterSelection : MonoBehaviour
         currentCharacter--;
         if (currentCharacter < 0)
         {
-            currentCharacter = charactersScale.Length - 1;
+            currentCharacter = charactersList.Length - 1;
         }
         Debug.Log(currentCharacter);
         Destroy(clon);
@@ -231,15 +236,15 @@ public class CharacterSelection : MonoBehaviour
     {
         //Creamos un bucle para escalar o deescdalar los personajes. Esto comprobará personaje por personaje y verá si coincide con el current character
         //Si coincide, lo agrandará, si no, lo dejará en pequeño
-        for (int i = 0; i < charactersScale.Length; i++)
+        for (int i = 0; i < charactersList.Length; i++)
         {
             if (i == currentCharacter)
             {
-                charactersScale[i].localScale = Vector3.Lerp(charactersScale[i].localScale, new Vector3(1, 1, 1) * selectedScale, scaleSpeed * Time.deltaTime);
+                charactersList[i].localScale = Vector3.Lerp(charactersList[i].localScale, new Vector3(1, 1, 1) * selectedScale, scaleSpeed * Time.deltaTime);
             }
             else
             {
-                charactersScale[i].localScale = Vector3.Lerp(charactersScale[i].localScale, new Vector3(1, 1, 1) * normalScale, scaleSpeed * Time.deltaTime);
+                charactersList[i].localScale = Vector3.Lerp(charactersList[i].localScale, new Vector3(1, 1, 1) * normalScale, scaleSpeed * Time.deltaTime);
             }
         }
 
