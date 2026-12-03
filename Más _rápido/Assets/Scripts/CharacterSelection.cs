@@ -18,7 +18,8 @@ public class CharacterSelection : MonoBehaviour
 
     float boardCurrentAngle;
     float boardTargetAngle;
-    public float adjustRotations = 1.0f;
+    public float rotationsNumber = 1.0f;
+    public float rotationDegrees = 1.0f;
 
     public float boardSpeedRot = 1.0f;
 
@@ -152,7 +153,7 @@ public class CharacterSelection : MonoBehaviour
         cameraTargetRot = new Vector3(0, 180, 0);
         //boardTarget = new Vector3(0,360,0);
 
-        boardTargetAngle += adjustRotations;
+        boardTargetAngle += rotationDegrees * rotationsNumber;
         
     }
 

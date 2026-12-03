@@ -168,7 +168,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   board: {fileID: 191797299}
-  adjustRotations: 360
+  rotationsNumber: 2
+  rotationDegrees: 360
   boardSpeedRot: 2
   rotSpeed: 5
   charactersScale:
