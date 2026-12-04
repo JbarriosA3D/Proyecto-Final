@@ -1,5 +1,11 @@
 using UnityEngine;
 
+
+//                                        ******IMPORTANTE****** 
+//*******PONER DEBAJO DE ESTO FECHA Y HORA DE LA ÚLTIMA EDICIÓN, PARA EVITAR CONFUSIONES. GRACIAS :D*****
+//                                       ******<03/12 - 19:14>******
+//P.D: Si no lo poneis, ¡HAY TABLA!
+
 [CreateAssetMenu(fileName = "CharacterData", menuName = "Scriptable Objects/CharacterData")]
 public class CharacterData : ScriptableObject
 {

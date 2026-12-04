@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 7323998598713102373}
   m_Layer: 0
   m_Name: Character_0
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -130,8 +130,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7eb2494183cef74fbb85c0200cf2c5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  moveSpeed: 0
-  orientation: {fileID: 0}
+  moveSpeed: 7
+  brakeForce: 0.8
+  jumpForce: 7
+  sens: 50
   characterData:
   - {fileID: 11400000, guid: 3c7a98467ecda6c45abc97330a059ed3, type: 2}
   - {fileID: 11400000, guid: 8ca138cc0e83bc74e8dfd4aa16fae89e, type: 2}
@@ -161,9 +163,9 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 1
   m_IsKinematic: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
 --- !u!114 &7323998598713102373
 MonoBehaviour:
   m_ObjectHideFlags: 0

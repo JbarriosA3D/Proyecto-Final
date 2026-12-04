@@ -8,7 +8,7 @@ using UnityEngine.TextCore.Text;
 
 //                                        ******IMPORTANTE****** 
 //*******PONER DEBAJO DE ESTO FECHA Y HORA DE LA ÚLTIMA EDICIÓN, PARA EVITAR CONFUSIONES. GRACIAS :D*****
-//                                       ******<01/12 - 11:46>******
+//                                       ******<03/12 - 19:14>******
 //P.D: Si no lo poneis, ¡HAY TABLA!
 public class CharacterSelection : MonoBehaviour
 {
@@ -62,7 +62,6 @@ public class CharacterSelection : MonoBehaviour
     public TextMeshProUGUI description;
 
 
-    bool blockRotation = false;
     private void Start()
     {
 
