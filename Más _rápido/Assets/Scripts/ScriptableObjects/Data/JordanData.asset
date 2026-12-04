@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: JordanData
   m_EditorClassIdentifier: Assembly-CSharp::CharacterData
   characterName: Jordan
-  walkSpeed: 0
-  jumpForce: 0
+  walkSpeed: 8
+  jumpForce: 4
   reputation: 100

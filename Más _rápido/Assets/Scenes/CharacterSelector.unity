@@ -172,6 +172,7 @@ MonoBehaviour:
   rotationDegrees: 360
   boardSpeedRot: 2
   rotSpeed: 5
+  rotationCooldown: 4
   charactersList:
   - {fileID: 1773628096}
   - {fileID: 1630618591}

@@ -28,6 +28,7 @@ public class CharacterSelection : MonoBehaviour
     Vector3 currentAngle;
     int currentCharacter;
     public float rotSpeed = 1.0f;
+    public float rotationCooldown;
 
 
     [Header("Characters scale")]
@@ -60,6 +61,8 @@ public class CharacterSelection : MonoBehaviour
     //Cambiar la información de la pizarra
     public CharacterDescriptions characterInfo;
     public TextMeshProUGUI description;
+
+   
 
 
     private void Start()
@@ -122,6 +125,7 @@ public class CharacterSelection : MonoBehaviour
         Destroy(clon);
         ChangeModel();
         DescriptionsChanges();
+        Invoke(nameof(RotationCoolDown), rotationCooldown);
     }
     public void Left()
     {
@@ -135,8 +139,14 @@ public class CharacterSelection : MonoBehaviour
         Destroy(clon);
         ChangeModel();
         DescriptionsChanges();
+        Invoke(nameof(RotationCoolDown), rotationCooldown);
     }
 
+    private void RotationCoolDown()
+    {
+        pressLeft = true;
+        pressRight = true;
+    }
 
 
 
@@ -191,12 +201,15 @@ public class CharacterSelection : MonoBehaviour
             pressRight = false;
             currentAngle = transform.eulerAngles;
             targetRot = targetRot + new Vector3(0, 90, 0);
+            Invoke(nameof(RotationCoolDown), rotationCooldown);
         }
         if (pressLeft)
-        {
+        { 
             pressLeft = false;
             currentAngle = transform.eulerAngles;
             targetRot = targetRot - new Vector3(0, 90, 0);
+
+            Invoke(nameof(RotationCoolDown), rotationCooldown);
         }
         currentAngle = new Vector3(0, Mathf.LerpAngle(currentAngle.y, targetRot.y, Time.deltaTime * rotSpeed), 0);
         transform.eulerAngles = currentAngle;

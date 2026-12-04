@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: PriyaData
   m_EditorClassIdentifier: Assembly-CSharp::CharacterData
   characterName: Priya
-  walkSpeed: 0
+  walkSpeed: 5
   jumpForce: 0
   reputation: 50

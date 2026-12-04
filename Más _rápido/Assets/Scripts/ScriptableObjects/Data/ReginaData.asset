@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: ReginaData
   m_EditorClassIdentifier: Assembly-CSharp::CharacterData
   characterName: Regina
-  walkSpeed: 0
-  jumpForce: 0
+  walkSpeed: 6
+  jumpForce: 5
   reputation: 100

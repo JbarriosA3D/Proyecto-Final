@@ -15,6 +15,7 @@ public class GameManager : MonoBehaviour
     [Header("Cámara")]
     public CinemachineCamera Camera;
 
+
     int selectedCharacter;
     
     

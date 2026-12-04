@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: GuilbertData
   m_EditorClassIdentifier: Assembly-CSharp::CharacterData
   characterName: Guilbert
-  walkSpeed: 0
-  jumpForce: 0
+  walkSpeed: 4
+  jumpForce: 2
   reputation: 10
