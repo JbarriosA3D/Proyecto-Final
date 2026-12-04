@@ -10,35 +10,31 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     [Header("Movement")]
-    float moveSpeed;
     //public float groundDrag;
     public float brakeForce;
+    float moveSpeed;
     float jumpForce = 7f;
     public float jumpCooldown;
     public KeyCode jumpKey = KeyCode.Space;
     bool readyToJump = true;
-
     bool grounded;
-    
 
 
-    [Header("Sensibilidad")]
-    
+    [Header("Sensitivity")]
     public float sens;
 
-    float horizontalInput;
-    float verticalInput;
 
-    Vector3 moveDirection;
-
-    Rigidbody rb;
-
-
-    [Header("Lista de datos")]
+    [Header("Data array")]
     public CharacterData[] characterData;
     int selectedCharacter;
 
 
+    float horizontalInput;
+    float verticalInput;
+    Vector3 moveDirection;
+    Rigidbody rb;
+
+    
     private void Start()
     {
         rb = GetComponent<Rigidbody>();
@@ -97,6 +93,17 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+
+    private void SpeedControl()
+    {
+        Vector3 flatVel = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
+        if (flatVel.magnitude > moveSpeed)
+        {
+            Vector3 limitedVel = flatVel.normalized * moveSpeed;
+            rb.linearVelocity = new Vector3(limitedVel.x, rb.linearVelocity.y, limitedVel.z);
+        }
+    }
+
     private void Jump()
     {
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
@@ -108,17 +115,6 @@ public class PlayerMovement : MonoBehaviour
     private void ResetJump()
     {
         readyToJump = true;
-    }
-
-
-    private void SpeedControl()
-    {
-        Vector3 flatVel = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
-        if (flatVel.magnitude > moveSpeed)
-        {
-            Vector3 limitedVel = flatVel.normalized * moveSpeed;
-            rb.linearVelocity = new Vector3(limitedVel.x, rb.linearVelocity.y, limitedVel.z);
-        }
     }
 
 

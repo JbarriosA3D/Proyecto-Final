@@ -12,18 +12,18 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
-    [Header("Cámara")]
+    [Header("Camera")]
     public CinemachineCamera Camera;
 
 
     int selectedCharacter;
     
     
-    [Header("Lista de los prefabs")]
+    [Header("Prefabs array")]
     public GameObject[] charactersList;
     
     
-    [Header("Donde van a aparecer")]
+    [Header("Spawn location")]
     public Transform spawnPoint;
     
     
