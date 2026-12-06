@@ -9,6 +9,14 @@ using UnityEngine.InputSystem;
 //P.D: Si no lo poneis, ¡HAY TABLA!
 public class PlayerMovement : MonoBehaviour
 {
+    [Header("Game maager")]
+    public GameManager gameManager;
+
+
+    [Header("Player manager")]
+    public PlayerManager playerManager;
+
+
     [Header("Movement")]
     //public float groundDrag;
     public float brakeForce;
@@ -42,6 +50,7 @@ public class PlayerMovement : MonoBehaviour
 
         selectedCharacter = PlayerPrefs.GetInt("selectedCharacter");
         Debug.Log(characterData[selectedCharacter].characterName);
+
 
         moveSpeed = characterData[selectedCharacter].walkSpeed;
         jumpForce = characterData[selectedCharacter].jumpForce;
@@ -121,5 +130,13 @@ public class PlayerMovement : MonoBehaviour
     void OnLook(InputValue input)
     {
         transform.Rotate(0f, input.Get<Vector2>().x * sens * Time.deltaTime, 0f);
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("FinishLine"))
+        {
+            gameManager.Win();
+        }
     }
 }

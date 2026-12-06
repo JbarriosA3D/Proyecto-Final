@@ -939,6 +939,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c44704db31e5fe94785cbf6e5952670e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  gameManager: {fileID: 1404144977}
   Camera: {fileID: 1774632768}
   selectedCharacter: 0
   charactersList:
@@ -4325,7 +4326,7 @@ MonoBehaviour:
   reputationLabel: {fileID: 721475310}
   final: 4
   timerLabel: {fileID: 583261396}
-  time: 5
+  time: 60
 --- !u!4 &1404144978
 Transform:
   m_ObjectHideFlags: 0

@@ -118,12 +118,12 @@ public class GameManager : MonoBehaviour
     //        SetContador();
     //        gestor.CogerMonedas();
     //    }
-    //    if (other.CompareTag("lava"))
-    //    {
-    //        morir = true;
-    //        Debug.Log("caca");
-    //        gestor.MuerteLablel();
-    //    }
-    //}
+        //    if (other.CompareTag("lava"))
+        //    {
+        //        morir = true;
+        //        Debug.Log("caca");
+        //        gestor.MuerteLablel();
+        //    }
+        //}
 
-}
+    }
