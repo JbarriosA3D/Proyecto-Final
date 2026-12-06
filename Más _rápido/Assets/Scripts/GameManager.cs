@@ -1,55 +1,112 @@
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using System;
+using System.Numerics;
 using TMPro;
-using Unity.Collections.Tests.CoreCLR.TestJobs;
 using UnityEngine;
-using Unity.Cinemachine;
 using UnityEngine.SceneManagement;
-
-
-//                                        ******IMPORTANTE****** 
-//*******PONER DEBAJO DE ESTO FECHA Y HORA DE LA ÚLTIMA EDICIÓN, PARA EVITAR CONFUSIONES. GRACIAS :D*****
-//                                       ******<04/12 - 1:23>******
-//P.D: Si no lo poneis, ¡HAY TABLA!
+using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
-    [Header("Camera")]
-    public CinemachineCamera Camera;
+    [Header("Type of final")]
+    public CharacterData[] characterData;
 
 
-    int selectedCharacter;
-    
-    
-    [Header("Prefabs array")]
-    public GameObject[] charactersList;
-    
-    
-    [Header("Spawn location")]
-    public Transform spawnPoint;
-    
-    
-    GameObject characterModel;
-
-    //public CameraController cameraController;
-    //GameObject characterClon;
-
-    void Start()
-    {
-        selectedCharacter = PlayerPrefs.GetInt("selectedCharacter");
-        Debug.Log("Personaje elegido: " + selectedCharacter);
-
-        //characterPrefab = charactersList[selectedCharacter];
-        characterModel = Instantiate(charactersList[selectedCharacter], spawnPoint.position, spawnPoint.rotation);
+    [Header("Type of final")]
+    //Basicamente, representará los 5 finales de que tenemos:
+    //0 será victoria, 1 será perder por tiempo, 2 será paro cardíaco y 3 será atropellado
+    public int final;
 
 
-        Camera.Follow = characterModel.transform;
-        Camera.LookAt = characterModel.transform;
+    [Header("Timer")]
+    public TextMeshProUGUI timerText;
+    public float time;
 
-        //cameraController.playerPosition = characterModel.transform;
-    }
+    public PlayerManager playerManager;
+
 
     void Update()
     {
-
+        CountDown();
     }
+
+
+    private void CountDown()
+    {
+        time -= Time.deltaTime;
+
+        if (time < 0)
+        {
+            time = 0;
+            TimerOver();
+        }
+
+        int minutes = Mathf.FloorToInt(time / 60);
+        int seconds = Mathf.FloorToInt(time % 60);
+
+        timerText.text = string.Format("{0:00}:{1:00}", minutes, seconds);
+    }
+
+
+    public void GameOver()
+    {
+        PlayerPrefs.SetInt("final", final);
+        SceneManager.LoadScene("Final");
+    }
+
+
+    public void Win()
+    {
+        final = 0;
+        GameOver();
+    }
+
+
+    public void TimerOver()
+    {
+        final = 1;
+        GameOver();
+    }
+
+
+    public void HeartAttack()
+    {
+        final = 2;
+        GameOver();
+    }
+
+    public void RunOver()
+    {
+        final = 3;
+        GameOver();
+    }
+
+    public void Reputation()
+    {
+        final = 4;
+        GameOver();
+    }
+
+
+
+
+    //private void OnTriggerEnter(Collider other)
+    //{
+    //    if (other.CompareTag("pickUp"))
+    //    {
+    //        punts++;
+    //        other.gameObject.SetActive(false);
+    //        audio.Play();
+    //        Debug.Log(numPickups);
+    //        SetContador();
+    //        gestor.CogerMonedas();
+    //    }
+    //    if (other.CompareTag("lava"))
+    //    {
+    //        morir = true;
+    //        Debug.Log("caca");
+    //        gestor.MuerteLablel();
+    //    }
+    //}
 
 }

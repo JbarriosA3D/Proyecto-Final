@@ -102,7 +102,7 @@ CapsuleCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2409020016900656875}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 64429c8c33ba850488fc7e4db40653b3, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -133,7 +133,6 @@ MonoBehaviour:
   brakeForce: 0.8
   jumpCooldown: 0.25
   jumpKey: 32
-  playerHeight: 0
   sens: 35
   characterData:
   - {fileID: 11400000, guid: 3c7a98467ecda6c45abc97330a059ed3, type: 2}
@@ -165,7 +164,7 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 1
-  m_Constraints: 0
+  m_Constraints: 80
   m_CollisionDetection: 1
 --- !u!114 &7323998598713102373
 MonoBehaviour:
