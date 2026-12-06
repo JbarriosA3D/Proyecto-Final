@@ -8,26 +8,40 @@ using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
-    [Header("Type of final")]
+    [Header("Scripts")]
+    public PlayerManager playerManager;
+
+
+    [Header("Characters data")]
     public CharacterData[] characterData;
+    public float characterReputation;
+    public TextMeshProUGUI reputationLabel;
 
 
     [Header("Type of final")]
     //Basicamente, representará los 5 finales de que tenemos:
-    //0 será victoria, 1 será perder por tiempo, 2 será paro cardíaco y 3 será atropellado
+    //0 será victoria, 1 será perder por tiempo, 2 será paro cardíaco, 3 será atropellado y 4 será perder tu reputación
     public int final;
 
 
     [Header("Timer")]
-    public TextMeshProUGUI timerText;
+    public TextMeshProUGUI timerLabel;
     public float time;
 
-    public PlayerManager playerManager;
+    
+
+
+    private void Start()
+    {
+        characterReputation = characterData[playerManager.selectedCharacter].reputation;
+    }
 
 
     void Update()
     {
+        reputationLabel.text = characterReputation.ToString();
         CountDown();
+        NoReputation();
     }
 
 
@@ -44,7 +58,7 @@ public class GameManager : MonoBehaviour
         int minutes = Mathf.FloorToInt(time / 60);
         int seconds = Mathf.FloorToInt(time % 60);
 
-        timerText.text = string.Format("{0:00}:{1:00}", minutes, seconds);
+        timerLabel.text = string.Format("{0:00}:{1:00}", minutes, seconds);
     }
 
 
@@ -81,10 +95,13 @@ public class GameManager : MonoBehaviour
         GameOver();
     }
 
-    public void Reputation()
+    public void NoReputation()
     {
-        final = 4;
-        GameOver();
+        if (characterReputation <= 0)
+        {
+            final = 4;
+            GameOver();
+        }
     }
 
 

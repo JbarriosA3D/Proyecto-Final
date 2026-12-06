@@ -16,7 +16,7 @@ public class PlayerManager : MonoBehaviour
     public CinemachineCamera Camera;
 
 
-    int selectedCharacter;
+    public int selectedCharacter;
 
     
     [Header("Prefabs array")]

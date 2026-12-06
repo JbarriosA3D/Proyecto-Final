@@ -940,6 +940,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   Camera: {fileID: 1774632768}
+  selectedCharacter: 0
   charactersList:
   - {fileID: 2409020016900656875, guid: d6cef0d8e98b0c348926d34ba06d93e5, type: 3}
   - {fileID: 7169677956432489883, guid: 327537960aa7459459bf14057495cd8e, type: 3}
@@ -1165,7 +1166,7 @@ GameObject:
   - component: {fileID: 583261397}
   - component: {fileID: 583261396}
   m_Layer: 5
-  m_Name: Timer_Text
+  m_Name: Timer_label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1435,7 +1436,7 @@ GameObject:
   - component: {fileID: 721475311}
   - component: {fileID: 721475310}
   m_Layer: 5
-  m_Name: Reputation_Text
+  m_Name: Reputation_label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1480,7 +1481,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 100
+  m_text: 2
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -4314,15 +4315,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e82c32a75ed4e91478d4b5ae29c54405, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  playerManager: {fileID: 442656956}
   characterData:
   - {fileID: 11400000, guid: 3c7a98467ecda6c45abc97330a059ed3, type: 2}
   - {fileID: 11400000, guid: 8ca138cc0e83bc74e8dfd4aa16fae89e, type: 2}
   - {fileID: 11400000, guid: 6886bea658b0b8a4ca7c6db3a2f77ad8, type: 2}
   - {fileID: 11400000, guid: 3b3f0f6703844264291eb1c02a498b8c, type: 2}
-  final: 0
-  timerText: {fileID: 583261396}
-  time: 300
-  playerManager: {fileID: 442656956}
+  characterReputation: 0
+  reputationLabel: {fileID: 721475310}
+  final: 4
+  timerLabel: {fileID: 583261396}
+  time: 5
 --- !u!4 &1404144978
 Transform:
   m_ObjectHideFlags: 0
