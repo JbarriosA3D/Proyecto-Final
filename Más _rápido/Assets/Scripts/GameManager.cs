@@ -27,6 +27,8 @@ public class GameManager : MonoBehaviour
     [Header("Timer")]
     public TextMeshProUGUI timerLabel;
     public float time;
+    public Image timerFill;
+    float maxFill;
 
     
 
@@ -34,6 +36,7 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         characterReputation = characterData[playerManager.selectedCharacter].reputation;
+        maxFill = time;
     }
 
 
@@ -52,13 +55,14 @@ public class GameManager : MonoBehaviour
         if (time < 0)
         {
             time = 0;
-            TimerOver();
+            TimeOver();
         }
 
         int minutes = Mathf.FloorToInt(time / 60);
         int seconds = Mathf.FloorToInt(time % 60);
 
         timerLabel.text = string.Format("{0:00}:{1:00}", minutes, seconds);
+        timerFill.fillAmount = time / maxFill;
     }
 
 
@@ -76,7 +80,7 @@ public class GameManager : MonoBehaviour
     }
 
 
-    public void TimerOver()
+    public void TimeOver()
     {
         final = 1;
         GameOver();
