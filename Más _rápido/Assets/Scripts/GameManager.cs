@@ -2,6 +2,8 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using System;
 using System.Numerics;
 using TMPro;
+using Unity.Mathematics;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -30,7 +32,12 @@ public class GameManager : MonoBehaviour
     public Image timerFill;
     float maxFill;
 
-    
+
+    [Header("Timer")]
+    public TextMeshProUGUI moneyLabel;
+    public float money;
+
+
 
 
     private void Start()
@@ -45,6 +52,7 @@ public class GameManager : MonoBehaviour
         reputationLabel.text = characterReputation.ToString();
         CountDown();
         NoReputation();
+        moneyLabel.text = Mathf.Floor(money).ToString();
     }
 
 

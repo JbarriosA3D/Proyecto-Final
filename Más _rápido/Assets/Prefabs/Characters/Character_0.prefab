@@ -11,9 +11,9 @@ GameObject:
   - component: {fileID: 7440618065632099347}
   - component: {fileID: 3609335001034564528}
   - component: {fileID: 13282438426259004}
-  - component: {fileID: 3877038116536464778}
   - component: {fileID: 5512071312886102948}
   - component: {fileID: 4365583306110664230}
+  - component: {fileID: 3877038116536464778}
   - component: {fileID: 7323998598713102373}
   m_Layer: 0
   m_Name: Character_0
@@ -95,29 +95,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!136 &3877038116536464778
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2409020016900656875}
-  m_Material: {fileID: 13400000, guid: 64429c8c33ba850488fc7e4db40653b3, type: 2}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &5512071312886102948
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -130,6 +107,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7eb2494183cef74fbb85c0200cf2c5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  gameManager: {fileID: 0}
+  playerManager: {fileID: 0}
   brakeForce: 0.8
   jumpCooldown: 0.25
   jumpKey: 32
@@ -166,6 +145,29 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 80
   m_CollisionDetection: 1
+--- !u!136 &3877038116536464778
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2409020016900656875}
+  m_Material: {fileID: 13400000, guid: 64429c8c33ba850488fc7e4db40653b3, type: 2}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 2
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &7323998598713102373
 MonoBehaviour:
   m_ObjectHideFlags: 0
