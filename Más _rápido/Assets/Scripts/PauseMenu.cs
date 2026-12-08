@@ -8,15 +8,21 @@ public class PauseMenu : MonoBehaviour
     public RectTransform professorArm;
     public Canvas canvas;
     public float angleOffset = -5f;
+    public GameObject hud;
 
     void Pause()
     {
+        hud.SetActive(false);
         pauseMenuPanel.SetActive(true);
+        Time.timeScale = 0f;
+
     }
 
     public void Resume()
     {
+        hud.SetActive(true);
         pauseMenuPanel.SetActive(false);
+        Time.timeScale = 1f;
     }
 
     public void MainMenu()

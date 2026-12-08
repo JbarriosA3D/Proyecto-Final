@@ -15,4 +15,4 @@ MonoBehaviour:
   characterName: Guilbert
   walkSpeed: 4
   jumpForce: 2
-  reputation: 10
+  reputation: 20

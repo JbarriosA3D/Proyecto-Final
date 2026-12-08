@@ -38,7 +38,7 @@ public class PlayerManager : MonoBehaviour
     //public CameraController cameraController;
     //GameObject characterClon;
 
-    void Start()
+    void Awake()
     {
         selectedCharacter = PlayerPrefs.GetInt("selectedCharacter");
         Debug.Log("Personaje elegido: " + selectedCharacter);
