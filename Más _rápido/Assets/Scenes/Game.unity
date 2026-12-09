@@ -4698,7 +4698,7 @@ GameObject:
   - component: {fileID: 1407176640}
   - component: {fileID: 1407176639}
   - component: {fileID: 1407176642}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: BOX
   m_TagString: Box
   m_Icon: {fileID: 0}

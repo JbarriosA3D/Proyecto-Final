@@ -448,7 +448,7 @@ GameObject:
   - component: {fileID: 7666216243803629124}
   - component: {fileID: 8817034450332175924}
   - component: {fileID: 4936363662577761994}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Attack
   m_TagString: Attack
   m_Icon: {fileID: 0}
