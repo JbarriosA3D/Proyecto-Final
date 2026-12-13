@@ -42,7 +42,7 @@ public class PlayerMovement : MonoBehaviour
     Vector3 moveDirection;
     Rigidbody rb;
 
-    
+
     private void Start()
     {
         rb = GetComponent<Rigidbody>();
@@ -76,7 +76,7 @@ public class PlayerMovement : MonoBehaviour
     {
         horizontalInput = Input.GetAxisRaw("Horizontal");
         verticalInput = Input.GetAxisRaw("Vertical");
-        
+
         if (Input.GetKeyDown(jumpKey) && grounded && readyToJump)
         {
             readyToJump = false;
@@ -119,7 +119,7 @@ public class PlayerMovement : MonoBehaviour
 
         rb.AddForce(transform.up * jumpForce, ForceMode.Impulse);
     }
-    
+
 
     private void ResetJump()
     {
@@ -141,8 +141,8 @@ public class PlayerMovement : MonoBehaviour
         if (other.CompareTag("Money"))
         {
             float randomAmount = UnityEngine.Random.Range(1f, 11f); //No sé porque no me deja simplemente poner Random.Range, me obliga a usar el UnityEngine a pesar de tenerlo puesto arriba del todo :/
-            gameManager.money += randomAmount; 
-            Debug.Log("Has conseguido " + randomAmount+"$");
+            gameManager.money += randomAmount;
+            Debug.Log("Has conseguido " + randomAmount + "$");
             other.gameObject.SetActive(false);
 
         }

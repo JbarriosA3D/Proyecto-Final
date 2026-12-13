@@ -13,7 +13,10 @@ public class CharacterData : ScriptableObject
     public string characterName;
 
     [Header("Movement")]
+
     public float walkSpeed;
+    public float verticalSpeed;
+    public float horizontalSpeed;
     public float jumpForce;
 
     [Header("Reputation")]
