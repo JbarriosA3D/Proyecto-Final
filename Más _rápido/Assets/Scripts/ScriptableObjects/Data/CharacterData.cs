@@ -13,7 +13,6 @@ public class CharacterData : ScriptableObject
     public string characterName;
 
     [Header("Movement")]
-
     public float walkSpeed;
     public float verticalSpeed;
     public float horizontalSpeed;
@@ -21,4 +20,7 @@ public class CharacterData : ScriptableObject
 
     [Header("Reputation")]
     public float reputation;
+
+    [Header("Luck")]
+    public float luck;
 }
