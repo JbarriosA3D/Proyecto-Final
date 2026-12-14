@@ -138,6 +138,10 @@ public class PlayerMovement : MonoBehaviour
         {
             gameManager.Win();
         }
+        if (other.CompareTag("CarKill"))
+        {
+            gameManager.RunOver();
+        }
         if (other.CompareTag("Money"))
         {
             float randomAmount = UnityEngine.Random.Range(1f, 11f); //No sé porque no me deja simplemente poner Random.Range, me obliga a usar el UnityEngine a pesar de tenerlo puesto arriba del todo :/
